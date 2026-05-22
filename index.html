@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wangsy012 | GitHub Portfolio</title>
+    <!-- Google Fonts: Outfit (標題) & Inter (內文) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* 變數定義 */
+        :root {
+            --bg-color: #080710;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --primary: #6366f1; /* 藍紫 */
+            --secondary: #a855f7; /* 霓虹紫 */
+            --accent: #06b6d4; /* 亮青色 */
+            --gradient-1: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-2: linear-gradient(135deg, var(--secondary), var(--accent));
+            --glow: 0 8px 32px 0 rgba(99, 102, 241, 0.15);
+        }
+
+        /* 基礎重設 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* 背景流光動畫效果 */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            animation: float 20s infinite alternate;
+        }
+
+        .blob-1 {
+            top: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: var(--primary);
+        }
+
+        .blob-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: var(--secondary);
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            top: 40%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(80px, 50px) scale(1.2); }
+        }
+
+        /* 網格背景疊加 */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* 容器限制 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* 導覽列 */
+        header {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8, 7, 16, 0.7);
+        }
+
+        header .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .github-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .github-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero 區塊 */
+        .hero {
+            padding: 5rem 0 3rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .avatar-container {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .avatar-glow {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            z-index: -1;
+            animation: rotate 6s linear infinite;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--bg-color);
+            object-fit: cover;
+            display: block;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff 30%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* 統計數據看板 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 700px;
+            width: 100%;
+            margin-bottom: 4rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            backdrop-filter: blur(16px);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(6, 182, 212, 0.3);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.05);
+            transform: translateY(-3px);
+        }
+
+        .stat-num {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* 儲存庫過濾器 */
+        .filter-section {
+            margin-bottom: 2.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+        }
+
+        /* 儲存庫網格卡片 */
+        .repos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        /* 核心精選卡片特殊樣式 */
+        .repo-card.featured {
+            grid-column: span 2;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(255, 255, 255, 0.02));
+            box-shadow: var(--glow);
+        }
+
+        @media (max-width: 900px) {
+            .repo-card.featured {
+                grid-column: span 1;
+            }
+        }
+
+        .repo-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2rem;
+            backdrop-filter: blur(16px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .repo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(800px circle at var(--x, 0px) var(--y, 0px), rgba(255,255,255,0.06), transparent 40%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .repo-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(99, 102, 241, 0.15);
+        }
+
+        .repo-card.featured:hover {
+            border-color: rgba(168, 85, 247, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(168, 85, 247, 0.2);
+        }
+
+        .repo-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary);
+            padding: 0.35rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .repo-card.featured .repo-badge {
+            background: rgba(168, 85, 247, 0.15);
+            color: #d8b4fe;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .repo-header {
+            margin-bottom: 1.5rem;
+            z-index: 2;
+        }
+
+        .repo-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+            font-size: 1.3rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+        }
+
+        .repo-card:hover .repo-icon-wrapper {
+            background: var(--gradient-1);
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        .repo-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .repo-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            z-index: 2;
+        }
+
+        .repo-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1.2rem;
+            margin-top: auto;
+            z-index: 2;
+        }
+
+        .repo-lang {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .lang-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .lang-js { background-color: #f1e05a; }
+        .lang-jupyter { background-color: #da5b0b; }
+        .lang-html { background-color: #e34c26; }
+        .lang-php { background-color: #4f5d95; }
+        .lang-none { background-color: #8b949e; }
+
+        .repo-links a {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-left: 1rem;
+            transition: color 0.3s, transform 0.3s;
+            display: inline-block;
+        }
+
+        .repo-links a:hover {
+            color: var(--accent);
+            transform: scale(1.2);
+        }
+
+        /* 聯絡資訊 / 頁尾 */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-icons a {
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* 響應式微調 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .repos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 背景動態效果 -->
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="grid-overlay"></div>
+
+    <!-- 頂部導覽列 -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">wangsy012.dev</a>
+            <div class="nav-links">
+                <a href="https://github.com/wangsy012" target="_blank" class="github-btn">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub Profile</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero 首頁區 -->
+        <section class="hero">
+            <div class="avatar-container">
+                <div class="avatar-glow"></div>
+                <img src="https://avatars.githubusercontent.com/u/134042455?v=4" alt="wangsy012" class="avatar">
+            </div>
+            <h1>wangsy012</h1>
+            <h2>AI & Software Engineering Explorer</h2>
+            <p>
+                熱衷於人工智慧、深度學習與機器學習技術的探索者，喜愛將演算法化為直觀的互動應用（例如智慧 LINE 聊天機器人與網頁系統），並專注於使用現代化的軟體架構來打造高效能的解決方案。
+            </p>
+
+            <!-- 數據統計看板 -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-num">7</div>
+                    <div class="stat-label">儲存庫總數</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">3+</div>
+                    <div class="stat-label">核心技術棧</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">100%</div>
+                    <div class="stat-label">探索熱忱</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 過濾按鈕區 -->
+        <div class="filter-section">
+            <button class="filter-btn active" onclick="filterRepos('all')">全部專案</button>
+            <button class="filter-btn" onclick="filterRepos('ai-ml')">AI & 機器學習</button>
+            <button class="filter-btn" onclick="filterRepos('web-dev')">網頁與後端</button>
+            <button class="filter-btn" onclick="filterRepos('software')">核心軟體工程</button>
+        </div>
+
+        <!-- 儲存庫卡片格狀區域 -->
+        <section class="repos-grid" id="reposGrid">
+            
+            <!-- Antigravity (Featured) -->
+            <div class="repo-card featured" data-category="software">
+                <span class="repo-badge"><i class="fas fa-star"></i> Featured</span>
+                <div class="repo-header">
+                    <div class="repo-icon-wrapper">
+                        <i class="fas fa-space-shuttle"></i>
+                    </div>
+                    <h3 class="repo-title">Antigravity</h3>
+                    <p class="repo-desc">
+                        具備強大自動化編碼與自主思考能力的 Agent 核心儲存庫。結合了最頂尖的人工智慧推理架構，能自主進行程式碼研析、架構設計、Bug 修復與系統部署，為軟體開發流程注入無重力般的極速自動化體驗。
+                    </p>
+                </div>
+                <div class="repo-meta">
+                    <div class="repo-lang">
+                        <span class="lang-dot lang-js"></span>
+                        <span>JavaScript</span>
+                    </div>
+                    <div class="repo-links">
+                        <a href="https://github.com/wangsy012/Antigravity" target="_blank" title="查看儲存庫"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MachineLearning -->
+            <div class="repo-card" data-category="ai-ml">
+                <div class="repo-header">
+                    <div class="repo-icon-wrapper">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="repo-title">MachineLearning</h3>
+                    <p class="repo-desc">
+                        機器學習的演算法探索與模型實踐庫。包含經典的數據分析、特徵工程、分類與回歸模型搭建，以 Jupyter Notebook 方式生動紀錄各類模型調優、預測評估與深度分析成果。
+                    </p>
+                </div>
+                <div class="repo-meta">
+                    <div class="repo-lang">
+                        <span class="lang-dot lang-jupyter"></span>
+                        <span>Jupyter Notebook</span>
+                    </div>
+                    <div class="repo-links">
+                        <a href="https://github.com/wangsy012/MachineLearning" target="_blank" title="查看儲存庫"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LINEBOT -->
+            <div class="repo-card" data-category="software">
+                <div class="repo-header">
+                    <div class="repo-icon-wrapper">
+                        <i class="comment-dots fa-regular fa-comment-dots"></i>
+                    </div>
+                    <h3 class="repo-title">LINEBOT</h3>
+                    <p class="repo-desc">
+                        基於 LINE Messaging API 的智慧聊天機器人。整合了自然語言分析或功能模組，提供靈活的自動化回覆、指令互動以及客製化的應用情境，展現將 AI 落地於日常通訊軟體的成果。
+                    </p>
+                </div>
+                <div class="repo-meta">
+                    <div class="repo-lang">
+                        <span class="lang-dot lang-jupyter"></span>
+                        <span>Jupyter Notebook</span>
+                    </div>
+                    <div class="repo-links">
+                        <a href="https://github.com/wangsy012/LINEBOT" target="_blank" title="查看儲存庫"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI- -->
+            <div class="repo-card" data-category="ai-ml">
+                <div class="repo-header">
+                    <div class="repo-icon-wrapper">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3 class="repo-title">AI-</h3>
+                    <p class="repo-desc">
+                        專注於人工智慧與神經網路模型實驗的前瞻專案。涵蓋前沿 AI 模型測試與實踐，是探索大語言模型與深度學習技術演進的創新遊樂場。
+                    </p>
+                </div>
+                <div class="repo-meta">
+                    <div class="repo-lang">
+                        <span class="lang-dot lang-jupyter"></span>
+                        <span>Jupyter Notebook</span>
+                    </div>
+                    <div class="repo-links">
+                        <a href="https://github.com/wangsy012/AI-" target="_blank" title="查看儲存庫"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- php -->
+            <div class="repo-card" data-category="web-dev">
+                <div class="repo-header">
+                    <div class="repo-icon-wrapper">
+                        <i class="fab fa-php"></i>
+                    </div>
+                    <h3 class="repo-title">php <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-secondary);">(Forked)</span></h3>
+                    <p class="repo-desc">
+                        深入 PHP 後端網頁開發的實踐儲存庫。涵蓋網頁應用程式邏輯、資料庫串接與 API 設計，展現堅實的動態網頁與後端系統架構實力。
+                    </p>
+                </div>
+                <div class="repo-meta">
+                    <div class="repo-lang">
+                        <span class="lang-dot lang-php"></span>
+                        <span>PHP</span>
+                    </div>
+                    <div class="repo-links">
+                        <a href="https://github.com/wangsy012/php" target="_blank" title="查看儲存庫"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- hack-MD -->
+            <div class="repo-card" data-category="web-dev">
+                <div class="repo-header">
+                    <div class="repo-icon-wrapper">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <h3 class="repo-title">hack-MD</h3>
+                    <p class="repo-desc">
+                        「隨堂作業與精選筆記」專案。記錄了豐富的前端網頁標記、架構練習與技術積累，為扎實的網頁前端技術基石提供完整見證。
+                    </p>
+                </div>
+                <div class="repo-meta">
+                    <div class="repo-lang">
+                        <span class="lang-dot lang-html"></span>
+                        <span>HTML</span>
+                    </div>
+                    <div class="repo-links">
+                        <a href="https://github.com/wangsy012/hack-MD" target="_blank" title="查看儲存庫"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- hwggg -->
+            <div class="repo-card" data-category="software">
+                <div class="repo-header">
+                    <div class="repo-icon-wrapper">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 class="repo-title">hwggg</h3>
+                    <p class="repo-desc">
+                        個人實驗性專案與程式碼隨手草稿。用於快速驗證技術點、小工具開發與進行各項不受拘束的程式設計概念實驗。
+                    </p>
+                </div>
+                <div class="repo-meta">
+                    <div class="repo-lang">
+                        <span class="lang-dot lang-none"></span>
+                        <span>其他 / 實驗性</span>
+                    </div>
+                    <div class="repo-links">
+                        <a href="https://github.com/wangsy012/hwggg" target="_blank" title="查看儲存庫"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-icons">
+                <a href="https://github.com/wangsy012" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+            <p>&copy; 2026 wangsy012. 專屬打造個人 GitHub Portfolio 介紹網頁.</p>
+            <p style="font-size: 0.8rem; color: #64748b;">Powered by Antigravity Agentic AI System</p>
+        </div>
+    </footer>
+
+    <!-- 卡片懸停滑鼠流光特效與分類過濾 JavaScript -->
+    <script>
+        // 1. 3D 玻璃卡片懸停滑鼠位置流光特效
+        const cards = document.querySelectorAll('.repo-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--x', `${x}px`);
+                card.style.setProperty('--y', `${y}px`);
+            });
+        });
+
+        // 2. 專案類別過濾器
+        function filterRepos(category) {
+            // 切換按鈕的 active 狀態
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // 尋找被點擊的按鈕並加上 active
+            const clickedBtn = Array.from(buttons).find(btn => {
+                if (category === 'all') return btn.textContent.includes('全部');
+                if (category === 'ai-ml') return btn.textContent.includes('AI');
+                if (category === 'web-dev') return btn.textContent.includes('網頁');
+                if (category === 'software') return btn.textContent.includes('軟體');
+                return false;
+            });
+            if (clickedBtn) clickedBtn.classList.add('active');
+
+            // 過濾卡片
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = 'flex';
+                } else {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (cardCategory === category) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
