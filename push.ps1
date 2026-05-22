@@ -5,28 +5,25 @@ Write-Host "=============================================" -ForegroundColor Cyan
 Write-Host "  正在啟動 AgentCoding 自動化部署推送程序...  " -ForegroundColor Cyan
 Write-Host "=============================================" -ForegroundColor Cyan
 
-# 1. 自動設定 Visual Studio 內建的 Git 執行檔路徑到環境變數中
-$gitDir = "C:\Program Files\Microsoft Visual Studio\2022\Professional\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd"
-if ($env:PATH -notlike "*$gitDir*") {
-    $env:PATH += ";$gitDir"
-}
+# 1. 指定 Visual Studio 內建的 Git 執行檔絕對路徑
+$git = "C:\Program Files\Microsoft Visual Studio\2022\Professional\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe"
 
 # 驗證 Git 狀態
-if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-    Write-Error "找不到 git 執行檔，請確認您已安裝 Git 或 Visual Studio。"
-    exit
+if (-not (Test-Path $git)) {
+    Write-Warning "在預設的 VS2022 Professional 路徑找不到 git.exe，嘗試直接使用系統 PATH 中的 git..."
+    $git = "git"
 }
 
 # 2. 自動偵測與新增變更
 Write-Host "正在掃描本地變更並建立提交..." -ForegroundColor Yellow
-git add .
-git commit -m "feat: 整合 GitHub Actions 實現免手動全自動部署 Pages" -ErrorAction SilentlyContinue
+& $git add .
+& $git commit -m "feat: 新增淺色專業風格個人介紹網頁 index2.html 並重新部署" -ErrorAction SilentlyContinue
 
 # 3. 執行推送
 Write-Host "正在推送至 GitHub 遠端儲存庫 'AgentCoding'..." -ForegroundColor Yellow
 Write-Host "(如果您尚未登入，系統將會在此時彈出 GitHub 安全驗證視窗，請點選使用瀏覽器登入)" -ForegroundColor DarkCyan
 
-git push -u origin main --force
+& $git push -u origin main --force
 
 if ($LASTEXITCODE -eq 0) {
     Write-Host ""

@@ -1,0 +1,9 @@
+@echo off
+set GIT="C:\Program Files\Microsoft Visual Studio\2022\Professional\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd\git.exe"
+echo [1/3] Adding files...
+%GIT% add .
+echo [2/3] Committing changes...
+%GIT% commit -m "feat: add light professional version index2.html"
+echo [3/3] Pushing to GitHub...
+%GIT% push -u origin main --force
+echo Done!
